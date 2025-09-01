@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Products</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+{% for product in products %}
+  <div class="col">
+    <div class="card h-100">
+      <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">${{ product.price }}</p>
+        {% if product.stock < 1 %}
+          <span class="badge bg-danger">Out of Stock</span>
+        {% else %}
+          <a href="{% url 'product_detail' product.pk %}" class="btn btn-primary">View</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

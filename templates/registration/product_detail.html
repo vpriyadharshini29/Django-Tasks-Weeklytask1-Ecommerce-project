@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card mb-4">
+  <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+  <div class="card-body">
+    <h2>{{ product.name }}</h2>
+    <p>${{ product.price }}</p>
+    {% if product.stock < 1 %}
+      <span class="badge bg-danger">Out of Stock</span>
+    {% else %}
+      <a href="{% url 'add_to_cart' product.pk %}" class="btn btn-success">Add to Cart</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
